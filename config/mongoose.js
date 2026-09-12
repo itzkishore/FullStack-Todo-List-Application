@@ -11,7 +11,8 @@ let db;
 const Development = async () => {
 	try {
 		//Connect to the Database
-		mongoose.connect('mongodb://localhost/todo_list');
+		const mongoUri = process.env.MONGO_URI || 'mongodb://mongo:27017/todo_list';
+		mongoose.connect(mongoUri);
 		//Acquire the Connection
 		db = mongoose.connection;
 		//If Error
@@ -31,7 +32,7 @@ const Production = async () => {
 	try {
 		const options = { useNewUrlParser: true, useUnifiedTopology: true };
 		//Connect to the Database
-		await mongoose.connect('mongodb://localhost/todo_list', options);
+		await mongoose.connect('mongodb://mongo:27017/todo_list', options);
 		//Acquire the Connection
 		db = mongoose.connection;
 		//If Successful

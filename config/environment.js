@@ -3,10 +3,10 @@
 
 //Development Environment
 const development = {
-	name: 'development',
-	db: 'mongodb://localhost/todo_list',
-	db_name: 'As per the MongoDB DB Name',
-	deployment: 'local',
+	name: process.env.NODE_ENV || 'development',
+	db: process.env.MONGO_URI || 'mongodb://mongo:27017/todo_list',
+	db_name: process.env.DB_NAME || 'As per the MongoDB DB Name',
+	deployment: process.env.DEPLOYMENT || 'local',
 };
 
 //Production Environment

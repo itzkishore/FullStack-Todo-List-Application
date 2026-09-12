@@ -1,0 +1,36 @@
+version: '3.8'
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - NODE_ENV=development
+      - MONGO_URI=mongodb://mongo:27017/todo_list
+      - DB_NAME=todo_list
+      - DEPLOYMENT=local
+        # env_file:
+        #- .env               # local development only (do not commit .env)
+        #environment:
+        #- NODE_ENV=development
+    # Option: connect to a mongo service in compose
+    depends_on:
+       - mongo
+    networks:
+      - app-network
+  mongo:
+    image: mongo:6
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: todo_list
+    networks:
+      - app-network
+
+volumes:
+  mongo-data:
+networks:
+  app-network:
+    driver: bridge
